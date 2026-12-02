@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-multipart
+anthropic
+trimesh
+manifold3d
+rtree
+scipy
+numpy
+matplotlib
+pyyaml
+httpx

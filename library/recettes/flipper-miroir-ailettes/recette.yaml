@@ -1,0 +1,45 @@
+id: flipper-miroir-ailettes
+version: 1
+statut: brouillon
+auteur: Jeremy
+cree_le: '2026-12-02'
+nom: Flipper en miroir à ailettes avec puits de pick-up
+categorie: provisoire sur implant
+description: Provisoire d'extraction-implantation immédiate. La dent controlatérale est copiée en miroir, fermée par un dôme, munie d'ailettes de repositionnement sur les bords libres des voisines, puis percée d'un puits pour le pick-up du pilier.
+entrees:
+  - {nom: arcade, description: scan de l'arcade complète avant extraction, requis: true}
+  - {nom: implant, description: STL de l'implant planifié, requis: false}
+  - {nom: pilier, description: STL du pilier ou de la Ti-base, requis: false}
+  - {nom: os, description: segmentation osseuse CBCT, requis: false}
+parametres:
+  - {nom: dent_source, defaut: null, description: dent à copier (FDI)}
+  - {nom: dent_cible, defaut: null, description: dent à créer (FDI)}
+  - {nom: profondeur_dome, defaut: 2.0, unite: mm}
+  - {nom: jeu_pilier, defaut: [0.3, 0.5], unite: mm, description: de l'épaulement au haut de la cheminée}
+  - {nom: resine_min, defaut: 1.5, unite: mm}
+etapes:
+  - Calculer le plan de symétrie de l'arcade par recalage (pas un axe du fichier).
+  - Isoler la dent source au collet et aux points de contact, la refléter, réorienter les faces.
+  - Placer en position cible ; mesurer l'alignement vestibulaire sur les deux voisines et proposer le décalage (sur le cas d'origine, recul palatin de 0,9 mm).
+  - Ajuster les largeurs mésio-distale et vestibulo-palatine, combler les points de contact avec les voisines.
+  - Fermer la coquille par un dôme en continuité avec le profil d'émergence (référence gencive si pas de CBCT).
+  - Ajouter les ailettes d'appui sur les bords libres des voisines, lisser l'ensemble.
+  - Si implant et pilier fournis — recaler les repères, mesurer l'angle axe implant / axe dent, percer le puits de passage du pilier.
+  - Si os fourni — cartographier les interférences os/pilier par secteur.
+  - Réassembler avec l'arcade pour l'import dans le logiciel de planification si demandé.
+controles:
+  - Maillage étanche, une seule composante.
+  - Épaisseur de résine >= 1,5 mm autour du puits.
+  - Jeu puits/pilier entre 0,3 et 0,5 mm, aucune interférence.
+  - Distances minimales couronne/voisines chiffrées.
+  - Coupe sagittale de l'ensemble (os, pilier, implant, provisoire) fournie.
+doleances:
+  - Le dôme manquait de continuité avec le profil cervical et paraissait globuleux — il doit ressembler à une dent.
+  - Le puits avait été ajusté à la Ti-base — faux, c'est un pick-up, il doit seulement laisser passer la partie verticale du pilier.
+  - Deux béquets au contact du col du pilier — à supprimer.
+  - Formes trop organiques — préférer des formes géométriques simples.
+  - Le tube externe doit se fondre dans la face vestibulaire.
+  - La dent avait été placée par symétrie de l'arcade entière sans tenir compte du décalage local des voisines.
+cas_valides: []
+historique:
+  - {version: 1, date: '2026-12-02', changement: fiche reconstituée depuis la conversation d'origine (cas dent 22) ; code à réécrire au prochain cas}

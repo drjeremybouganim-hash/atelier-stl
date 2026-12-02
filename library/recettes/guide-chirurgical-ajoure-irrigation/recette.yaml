@@ -1,0 +1,34 @@
+id: guide-chirurgical-ajoure-irrigation
+version: 1
+statut: brouillon
+auteur: Jeremy
+cree_le: '2026-12-02'
+nom: Guide chirurgical ajouré avec irrigation intégrée
+categorie: guide chirurgical
+description: Convertit un guide plein en structure ouverte à barres tubulaires, avec douille aux cotes du système utilisé et canal d'irrigation intégré dans le rail vestibulaire, sans toucher au trou de guidage.
+entrees:
+  - {nom: guide, description: STL du guide plein, requis: true}
+parametres:
+  - {nom: diametre_logement, defaut: 6.12, unite: mm}
+  - {nom: hauteur_douille, defaut: 5.0, unite: mm}
+  - {nom: offset_logiciel, defaut: 11.0, unite: mm}
+  - {nom: tube_irrigation, defaut: {exterieur: 2.5, lumiere: 1.0}, unite: mm}
+  - {nom: cote_vestibulaire, defaut: null, description: à confirmer par Jeremy}
+etapes:
+  - Détecter l'axe et le diamètre du trou de guidage.
+  - Construire le volume interdit sous l'intrados d'origine.
+  - Remplacer le corps plein par un cadre ouvert à barres tubulaires arrondies, bague et rayons autour de la douille.
+  - Reconstruire le logement de douille aux cotes demandées.
+  - Intégrer le canal d'irrigation dans le rail vestibulaire — entrée femelle, buse convergente près du site de forage.
+controles:
+  - Parois du trou de guidage identiques sommet par sommet.
+  - Intersection avec le volume interdit = 0.
+  - Étanchéité.
+doleances:
+  - Entrée du canal d'abord conique mâle — corrigée en femelle vu la lumière de 1 mm du tube.
+  - Le canal se bouchait à l'impression — diamètre doublé.
+  - Structures trop fines — rails, nervures et rayons épaissis de 30 %.
+  - Base de douille abîmée par une coupe booléenne en escalier — à contrôler.
+cas_valides: []
+historique:
+  - {version: 1, date: '2026-12-02', changement: fiche reconstituée depuis la conversation d'origine ; code à réécrire au prochain cas}

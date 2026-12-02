@@ -1,0 +1,30 @@
+id: corrections-de-couronne
+version: 1
+statut: brouillon
+auteur: Jeremy
+cree_le: '2026-12-02'
+nom: Corrections de couronne ou de bridge existant
+categorie: correction
+description: Traduit une demande de retouche (trop haute, contact serré, surcontour, espace ciment, connecteur trop fin…) en opération paramétrée sur une couronne ou un bridge déjà conçu. Catalogue de patterns en annexe.
+entrees:
+  - {nom: couronne, description: STL de la restauration, requis: true}
+  - {nom: antagoniste, description: requis pour l'occlusion, requis: false}
+  - {nom: adjacentes, description: requis pour les contacts proximaux, requis: false}
+  - {nom: die, description: moignon, requis pour l'espace ciment, requis: false}
+  - {nom: gencive, description: requis pour l'appui de pontique, requis: false}
+parametres:
+  - {nom: dent, defaut: null, description: numéro FDI}
+  - {nom: materiau, defaut: null}
+etapes:
+  - Établir le repère dentaire (occlusal, mésial, vestibulaire) et détecter intrados et limite, qui sont protégés.
+  - Identifier le pattern dans catalogue.yaml à partir de la formulation ; poser la question prévue si un point est à clarifier.
+  - Pour « elle ne descend pas » — vérifier d'abord les contacts proximaux, ensuite seulement l'espace ciment.
+  - Appliquer l'opération avec les paramètres du pattern, puis ses contrôles.
+controles:
+  - Intrados et limite inchangés (sauf réglage d'espace ciment).
+  - Épaisseur minimale du matériau respectée après retrait.
+  - Pas de surocclusion ni de contact créé par un ajout.
+doleances: []
+cas_valides: []
+historique:
+  - {version: 1, date: '2026-12-02', changement: fiche reprise du catalogue du projet ; le moteur Python d'origine (zip du 17/11) est à réintégrer dans code.py}

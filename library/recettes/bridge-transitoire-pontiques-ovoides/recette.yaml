@@ -1,0 +1,39 @@
+id: bridge-transitoire-pontiques-ovoides
+version: 1
+statut: brouillon
+auteur: Jeremy
+cree_le: '2026-12-02'
+nom: Bridge transitoire à pontiques ovoïdes
+categorie: bridge
+description: Transforme l'intrados concave des pontiques d'un bridge transitoire en dômes ovoïdes convexes pour guider la cicatrisation gingivale après extraction-implantation immédiate.
+entrees:
+  - {nom: bridge, description: STL du bridge, requis: true}
+  - {nom: arcade_extractions, description: scan avec extractions virtuelles (référence de conception), requis: true}
+  - {nom: arcade_dentee, description: scan d'origine denté, requis: false}
+  - {nom: os, description: segmentation osseuse CBCT dans le même repère, requis: false}
+parametres:
+  - {nom: piliers, defaut: null, description: dents piliers (FDI), jamais modifiées}
+  - {nom: pontiques, defaut: null, description: positions des pontiques (FDI)}
+  - {nom: profondeur, defaut: 2.0, unite: mm}
+  - {nom: decalage_palatin, defaut: 2.0, unite: mm}
+  - {nom: distance_os_min, defaut: 2.0, unite: mm}
+  - {nom: depasser_limite_os, defaut: false, description: si vrai, dômes libres et cartographie de retouche osseuse}
+etapes:
+  - Vérifier l'intégrité et l'alignement des fichiers.
+  - Segmenter le bridge en unités le long de la courbe d'arcade.
+  - Calculer l'empreinte de chaque pontique sur la muqueuse.
+  - Générer chaque dôme par une membrane drapée qui ajoute de la matière sans en retirer.
+  - Arrondir la bande cervicale des parois axiales pour supprimer toute arête.
+  - Calculer la distance signée à l'os ; si la limite est dépassée sur demande, isoler les surfaces d'os à retoucher.
+controles:
+  - Piliers inchangés (écart mesuré).
+  - Étanchéité.
+  - Distance à l'os par pontique, ou tableau surface / épaisseur maximale à retirer par dent.
+  - Dépassement des dômes hors de l'empreinte d'origine signalé.
+doleances:
+  - Première version avec arêtes et marches entre le dôme et les parois axiales — refusée.
+  - Attendu — une continuité « en œuf » entre face vestibulaire, dôme, face palatine et embrasures.
+  - Des dômes bien marqués priment sur la limite des 2 mm d'os quand Jeremy le demande ; il faut alors signaler les zones à retoucher.
+cas_valides: []
+historique:
+  - {version: 1, date: '2026-12-02', changement: fiche reconstituée depuis la conversation d'origine (bridge 16-13-23, neuf pontiques) ; code à réécrire au prochain cas}

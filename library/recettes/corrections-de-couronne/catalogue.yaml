@@ -1,0 +1,20 @@
+# Catalogue condensé des patterns de retouche. mm ; jeu < 0 = serrage ; quantité > 0 = ajout.
+occ_sous_occlusion:   {demandes: [trop haute, le patient bute dessus, libère l'occlusion de 50 µm], outil: adjust_clearance, parametres: {target: antagonist, mode: remove, target_mm: "0.00 dent naturelle | 0.03 implant | valeur donnée"}, controles: [épaisseur occlusale minimale]}
+occ_remonter_contacts: {demandes: [sous-occlusion, pas de contact, il manque un point d'occlusion], outil: adjust_clearance, parametres: {target: antagonist, mode: add, target_mm: 0.0, n_contacts: "molaire 3 | prémolaire 2 | antérieure 1", contact_radius_mm: 1.0}, controles: [jeu min >= -0.02]}
+occ_reduire_cuspide:  {demandes: [cuspide trop haute ou trop pointue, aplatis les cuspides], outil: displace_zone, parametres: {zone: occlusal, amount_mm: -0.2}, a_clarifier: [quelle cuspide]}
+prox_desserrer:       {demandes: [contact trop serré, le fil ne passe pas, ça bloque sur les contacts], outil: adjust_clearance, parametres: {target: "mesial | distal", mode: remove, target_mm: -0.01}, a_clarifier: [côté]}
+prox_resserrer:       {demandes: [contact ouvert, le fil passe sans résistance, tassement alimentaire], outil: adjust_clearance, parametres: {target: "mesial | distal", mode: add, target_mm: -0.03, contact_radius_mm: 1.5}, controles: [embrasure cervicale ouverte]}
+prox_deplacer_contact: {demandes: [point de contact trop cervical, trop occlusal], recette: [retirer l'ancien contact à +0.05, recréer à -0.03 sur le tiers voulu]}
+contour_surcontour_cervical: {demandes: [surcontour au collet, profil d'émergence trop bombé, la gencive blanchit], outil: displace_zone, parametres: {zone: "<face>+cervical", amount_mm: -0.3}, controles: [limite inchangée]}
+contour_bombe_excessif: {demandes: [trop bombée en vestibulaire, trop épaisse en palatin], outil: displace_zone, parametres: {zone: "<face>+tiers_moyen", amount_mm: -0.3}}
+contour_manque_volume: {demandes: [trop plate, manque de galbe, le patient se mord la joue], outil: displace_zone, parametres: {zone: "<face>+tiers_moyen", amount_mm: 0.3}, controles: [pas de contact créé]}
+embrasure_ouvrir:     {demandes: [ouvre les embrasures, passage de brossette], outil: displace_zone, parametres: {zone: "mesial+cervical | distal+cervical", amount_mm: -0.3}, controles: [point de contact conservé]}
+embrasure_fermer:     {demandes: [triangle noir, ferme l'embrasure cervicale], outil: displace_zone, parametres: {zone: "mesial+cervical | distal+cervical", amount_mm: 0.3}, controles: [jeu cervical >= 0]}
+forme_longueur:       {demandes: [rallonge le bord libre, trop longue, aligne le bord incisif], outil: change_length, parametres: {amount_mm: "+/- valeur ; 0.5 par défaut"}}
+forme_lisser:         {demandes: [surface irrégulière, lisse la face vestibulaire], outil: smooth_zone, parametres: {iterations: 5}}
+ajustage_espace_ciment: {demandes: [ne descend pas, trop serrée sur le moignon, augmente le spacer, elle flotte], outil: set_cement_space, parametres: {gap_mm: "0.05 défaut ; 0.06-0.08 si serrée ; 0.03 si flotte", margin_gap_mm: 0.02, margin_band_mm: 1.0}, diagnostic: vérifier d'abord les contacts proximaux}
+resistance_epaisseur_min: {demandes: [assure l'épaisseur minimale, risque de fracture], outil: ensure_min_thickness, controles: [revérifier l'antagoniste]}
+resistance_connecteur: {demandes: [connecteurs trop fins, normes zircone], outil: reinforce_connector, controles: [accès brossette, compression papillaire]}
+pontique_appui:       {demandes: [pontique ovoïde, la gencive blanchit sous le pontique, pontique décollé], outil: adjust_clearance, parametres: {target: gingiva, mode: "add | remove", target_mm: "-0.2 ovoïde | 0.0 contact sans pression"}}
+fichier_reparer:      {demandes: [le fichier ne passe pas en FAO, maillage troué], outil: repair_mesh}
+hors_perimetre: [guidages dynamiques, déplacement de la limite cervicale, changement d'axe d'insertion ou de morphologie, interfaces implantaires, teinte et stratification]

@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+sessions/*
+!sessions/.gitkeep
+.DS_Store
+# jamais de données patient dans le dépôt
+*.stl
+*.ply
+*.obj
+*.dcm

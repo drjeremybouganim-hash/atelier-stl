@@ -1,0 +1,29 @@
+id: cle-essayage-pre-extraction
+version: 1
+statut: brouillon
+auteur: Jeremy
+cree_le: '2026-12-02'
+nom: Clé d'essayage pré-extraction sur dents piliers
+categorie: clé de repositionnement
+description: À partir d'un bridge conçu, isole les couronnes piliers et les relie par des barres palatines pour un essayage avant les extractions.
+entrees:
+  - {nom: bridge, description: STL du bridge conçu, requis: true}
+  - {nom: arcade_preop, description: empreinte pré-opératoire, requis: false}
+  - {nom: antagoniste, description: arcade antagoniste, requis: false}
+parametres:
+  - {nom: piliers, defaut: null, description: dents à conserver (FDI)}
+  - {nom: section_barre, defaut: null, unite: mm, description: à fixer au premier cas}
+etapes:
+  - Segmenter les couronnes piliers par recherche de la section minimale entre unités.
+  - Couper par plans (booléens propres), pas par édition de maillage.
+  - Tracer les barres palatines le long d'un chemin lissé et les unir aux couronnes.
+controles:
+  - Intrados des couronnes identique à l'original — écart mesuré, cible 0 µm.
+  - Les barres n'empiètent pas sur les limites palatines.
+  - Étanchéité.
+  - Dégagement avec l'antagoniste si fourni.
+doleances:
+  - Première version livrée avec des barres qui mordaient jusqu'à 1,17 mm sur les limites palatines alors que l'intrados était annoncé intact — le contrôle chiffré de l'intrados est obligatoire.
+cas_valides: []
+historique:
+  - {version: 1, date: '2026-12-02', changement: fiche reconstituée depuis la conversation d'origine (piliers 16, 13, 23) ; code à réécrire au prochain cas}

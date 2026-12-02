@@ -1,0 +1,43 @@
+# Conventions de l'atelier — règles tirées des modélisations faites avec Jeremy.
+# L'agent les applique par défaut. Toute dérogation doit être demandée explicitement.
+
+generales:
+  - Unités en mm. Jeu > 0 = espace ; jeu < 0 = interférence ou serrage.
+  - Ne jamais modifier un fichier d'origine. Chaque résultat est un nouveau fichier versionné (nom_v2.stl, nom_v3.stl).
+  - Tout fichier livré est contrôlé par des chiffres (étanchéité, volume, jeux, épaisseurs), pas seulement par une image.
+  - Zones protégées (intrados, limite cervicale, parois d'un trou de guidage) — après toute opération, mesurer l'écart avec l'original. Cible 0 µm, alerte au-delà de 50 µm. Affirmer « inchangé » sans mesure est interdit.
+  - Confirmation obligatoire avant un déplacement de zone > 0,6 mm ou un changement de longueur > 1,5 mm.
+  - Pour les éléments techniques (tube, canal, base, renfort), préférer des formes géométriques simples aux formes organiques.
+  - Signaler toute hypothèse non vérifiée (numérotation des dents, côté vestibulaire, axe) et demander confirmation avant impression.
+
+miroir_de_dent:
+  - Le plan de symétrie se calcule par recalage de l'arcade retournée sur elle-même (dk.symmetry_plane), jamais par un axe du fichier.
+  - Après un miroir, réorienter les faces, sinon la surface apparaît à l'envers en CAO.
+  - L'arcade n'est pas symétrique localement — après placement, mesurer l'alignement vestibulaire sur les deux dents voisines et proposer un recul ou une avancée chiffrée.
+  - Sans CBCT, se baser sur la gencive et non sur l'os.
+  - Largeurs cervicales par défaut d'une incisive latérale maxillaire si le scan n'est pas mesurable — 5,0 mm mésio-distal, 6,0 mm vestibulo-palatin.
+
+dome_ovoide_et_pontique:
+  - Profondeur du dôme — 2 mm sous le collet vestibulaire, décalage palatin 2 mm.
+  - Distance minimale à l'os segmenté — 2 mm, prioritaire sur la profondeur. Si Jeremy demande explicitement de la dépasser, livrer aussi la cartographie des zones d'os à retoucher (surface et épaisseur par dent).
+  - Continuité parfaite entre le dôme et le profil d'émergence — faces vestibulaire, palatine et proximales lisses, sans arête ni marche.
+  - La forme doit rester celle d'une dent, pas globuleuse.
+  - Ajouter de la matière sans jamais en retirer à la structure existante, sauf sur la bande cervicale à arrondir.
+
+provisoire_sur_implant_pick_up:
+  - Le puits laisse passer la partie verticale du pilier. Il n'est PAS ajusté à la Ti-base — le composite comble le jeu en bouche.
+  - Jeu autour du pilier — 0,3 à 0,5 mm, croissant de l'épaulement vers le haut de la cheminée.
+  - Épaisseur de résine minimale autour d'un canal ou d'un puits — 1,5 mm.
+  - Pas de béquet ni de surplomb au contact du col du pilier.
+  - Les ailettes s'appuient sur les bords libres des dents voisines et ne bougent pas quand la couronne est repositionnée.
+
+guide_chirurgical:
+  - Les parois du trou de guidage ne doivent jamais bouger (contrôle sommet par sommet).
+  - Système Atlas Surgery / Biotech — logement de douille 6,12 mm de diamètre, hauteur 5 mm, offset 11 mm dans le logiciel (12 mm physique, douilles Bio Cut).
+  - Aucune matière sous l'intrados d'origine du guide (volume interdit, intersection = 0).
+  - Irrigation — tube Hygitech 2,5 mm extérieur, lumière 1 mm ; entrée femelle ; buse convergente près du site de forage.
+  - Un canal trop fin se bouche à l'impression — partir du diamètre validé en dernier, pas du minimum théorique.
+  - Vérification finale dans BioSkyPlan par Jeremy avant impression.
+
+materiaux:
+  - Les épaisseurs et sections minimales par matériau sont indicatives tant qu'elles n'ont pas été remplacées par les valeurs des fabricants.
