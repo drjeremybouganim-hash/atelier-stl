@@ -87,6 +87,11 @@ r = sandbox.run_python(fd, "raise ValueError('boom')")
 check("sandbox erreur remontée", not r["ok"] and "boom" in r["stderr"])
 r = sandbox.run_python(fd, "import time; time.sleep(5)", timeout=1)
 check("sandbox délai", r["timeout"] and not r["ok"])
+os_env = __import__("os").environ
+os_env["ATELIER_MAX_RAM_GO"] = "0.3"
+r = sandbox.run_python(fd, "import numpy as np, time\na=[np.ones(40_000_000) for _ in range(8)]\ntime.sleep(20)")
+check("sandbox plafond mémoire", r["memoire_depassee"] and not r["ok"] and r["duree_s"] < 15 and "Mémoire dépassée" in r["stderr"], f"pic {r['pic_memoire_go']} Go en {r['duree_s']} s")
+del os_env["ATELIER_MAX_RAM_GO"]
 r = sandbox.run_python(fd, "import os; print(os.environ.get('ANTHROPIC_API_KEY'))")
 check("sandbox sans clé API", "None" in r["stdout"])
 

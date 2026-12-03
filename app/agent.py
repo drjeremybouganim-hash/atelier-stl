@@ -30,6 +30,9 @@ MÉTHODE
    donne : load, save, info, clearance, deviation, min_thickness, symmetry_plane, mirror, union, difference,
    intersection, render (voir leurs docstrings avec help()). trimesh, numpy, scipy, manifold3d sont installés.
    Chaque appel est un processus neuf : recharge les fichiers, sauvegarde les résultats intermédiaires.
+   Le calcul est interrompu au-delà d'un plafond mémoire et de 10 minutes. Sur un maillage de plus de
+   200 000 faces, ne lance jamais un lancer de rayons ou une distance point-surface sur tous les sommets :
+   échantillonne (quelques milliers de points) ou découpe d'abord la zone utile.
 4. Après chaque étape : contrôles CHIFFRÉS (print), puis render_views pour regarder le résultat toi-même,
    puis show_in_viewer pour l'afficher à Jeremy. Ne décris jamais un résultat que tu n'as ni mesuré ni vu.
 5. Termine par un compte rendu bref : fichier produit, contrôles passés ou échoués avec leurs valeurs,
