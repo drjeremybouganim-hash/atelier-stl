@@ -48,6 +48,14 @@ check("deviation zone protégée", d["max_mm"] < 1e-6, d)
 
 _, t = dk.min_thickness(box)
 check("min_thickness", abs(t.min() - 6.0) < 0.05, round(float(t.min()), 3))
+# gros maillage : coque sphérique d'épaisseur 2 mm, 655 360 faces -> mesure sur copie simplifiée, mémoire bornée
+outer = trimesh.creation.icosphere(subdivisions=7, radius=12.0); inner = trimesh.creation.icosphere(subdivisions=7, radius=10.0); inner.invert()
+shell = trimesh.util.concatenate([outer, inner])
+import resource
+_, t = dk.min_thickness(shell)
+pic = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20
+check("min_thickness gros maillage", abs(np.median(t) - 2.0) < 0.05 and abs(t.min() - 2.0) < 0.15 and len(t) > 1900 and pic < 3.0,
+      f"médiane {np.median(t):.3f}, min {t.min():.3f}, {len(t)} rayons, pic processus {pic:.2f} Go")
 
 # arcade synthétique symétrique par rapport à un plan connu, puis déplacée
 rng = np.random.default_rng(1)

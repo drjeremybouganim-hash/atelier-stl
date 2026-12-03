@@ -11,3 +11,4 @@ matplotlib
 pyyaml
 httpx
 psutil
+fast-simplification

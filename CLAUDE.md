@@ -23,7 +23,7 @@ contrôles chiffrés. Ne pas introduire de dépendance qui empêcherait de la pa
 ## Commandes
 
     python -m venv .venv && .venv/bin/pip install -r requirements.txt
-    .venv/bin/python tests/test_atelier.py                       # doit afficher 42/42 (ou plus)
+    .venv/bin/python tests/test_atelier.py                       # doit afficher 43/43 (ou plus)
     .venv/bin/python -m uvicorn server:app --app-dir app --port 8765
 
 ## Règles de développement

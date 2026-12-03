@@ -79,18 +79,32 @@ def deviation(before: trimesh.Trimesh, after: trimesh.Trimesh, region=None, n: i
             "moyenne_mm": round(float(d.mean()), 4), "p99_mm": round(float(np.percentile(d, 99)), 4)}
 
 
-def min_thickness(mesh: trimesh.Trimesh, n: int = 3000, seed: int = 0):
+def min_thickness(mesh: trimesh.Trimesh, n: int = 2000, seed: int = 0, max_faces: int = 60000, batch: int = 100):
     """Épaisseur locale par lancer de rayon vers l'intérieur (maillage étanche requis).
 
     Renvoie (points, épaisseurs). Les rayons sans impact sont exclus.
+    Sans moteur Embree, le lancer de rayons de trimesh consomme une mémoire énorme sur un gros
+    maillage : au-delà de `max_faces`, la mesure se fait sur une copie simplifiée (les points
+    de départ restent pris sur le maillage d'origine) et les rayons partent par lots.
+    L'erreur due à la simplification est de l'ordre de quelques centièmes de mm : pour un
+    contrôle au seuil près, découper d'abord la zone utile et la mesurer sans simplification.
     """
     if not mesh.is_watertight:
         raise ValueError("min_thickness demande un maillage étanche.")
     pts, fid = trimesh.sample.sample_surface(mesh, n, seed=seed)
     d = -mesh.face_normals[fid]
-    loc, ray, _ = mesh.ray.intersects_location(pts + d * 1e-3, d, multiple_hits=False)
-    t = np.linalg.norm(loc - pts[ray], axis=1)
-    return pts[ray], t
+    target = mesh
+    if len(mesh.faces) > max_faces and not trimesh.ray.has_embree:
+        target = mesh.simplify_quadric_decimation(face_count=max_faces)
+    step = len(pts) if trimesh.ray.has_embree else batch
+    keep, thick = [], []
+    for i in range(0, len(pts), step):
+        o, dd = pts[i:i + step], d[i:i + step]
+        loc, ray, _ = target.ray.intersects_location(o + dd * 0.02, dd, multiple_hits=False)
+        keep.append(ray + i)
+        thick.append(np.linalg.norm(loc - o[ray], axis=1))
+    keep = np.concatenate(keep)
+    return pts[keep], np.concatenate(thick)
 
 
 # ------------------------------------------------------------------ symétrie

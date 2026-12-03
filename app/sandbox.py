@@ -20,11 +20,11 @@ MAX_OUT = 6000
 
 
 def _ram_limit() -> int:
-    """Plafond mémoire du code exécuté : ATELIER_MAX_RAM_GO, sinon 35 % de la RAM, borné à 6 Go."""
+    """Plafond mémoire du code exécuté : ATELIER_MAX_RAM_GO, sinon 25 % de la RAM, borné à 4 Go."""
     env = os.environ.get("ATELIER_MAX_RAM_GO")
     if env:
         return int(float(env) * 2**30)
-    return int(min(6 * 2**30, 0.35 * psutil.virtual_memory().total))
+    return int(min(4 * 2**30, 0.25 * psutil.virtual_memory().total))
 
 
 def _tree_rss(pid: int) -> int:

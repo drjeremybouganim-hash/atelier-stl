@@ -32,7 +32,9 @@ MÉTHODE
    Chaque appel est un processus neuf : recharge les fichiers, sauvegarde les résultats intermédiaires.
    Le calcul est interrompu au-delà d'un plafond mémoire et de 10 minutes. Sur un maillage de plus de
    200 000 faces, ne lance jamais un lancer de rayons ou une distance point-surface sur tous les sommets :
-   échantillonne (quelques milliers de points) ou découpe d'abord la zone utile.
+   échantillonne (quelques milliers de points) ou découpe d'abord la zone utile. N'appelle pas mesh.ray ni
+   mesh.contains directement sur un gros maillage (mémoire) : passe par dk.min_thickness et dk.clearance.
+   Ne construis jamais de matrice de distances N x N.
 4. Après chaque étape : contrôles CHIFFRÉS (print), puis render_views pour regarder le résultat toi-même,
    puis show_in_viewer pour l'afficher à Jeremy. Ne décris jamais un résultat que tu n'as ni mesuré ni vu.
 5. Termine par un compte rendu bref : fichier produit, contrôles passés ou échoués avec leurs valeurs,
