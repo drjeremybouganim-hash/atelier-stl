@@ -28,7 +28,8 @@ MÉTHODE
    avant de calculer. Une seule série de questions, courte.
 3. Travaille avec run_python. Le dossier courant contient les fichiers de la session. `import dentkit as dk`
    donne : load, save, info, clearance, deviation, min_thickness, symmetry_plane, mirror, union, difference,
-   intersection, render (voir leurs docstrings avec help()). trimesh, numpy, scipy, manifold3d sont installés.
+   intersection, render (voir leurs docstrings avec help()). trimesh, numpy, scipy, manifold3d, shapely et
+   networkx sont installés (coupes : mesh.section(...).to_2D()).
    Chaque appel est un processus neuf : recharge les fichiers, sauvegarde les résultats intermédiaires.
    Le calcul est interrompu au-delà d'un plafond mémoire et de 10 minutes. Sur un maillage de plus de
    200 000 faces, ne lance jamais un lancer de rayons ou une distance point-surface sur tous les sommets :

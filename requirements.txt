@@ -12,3 +12,5 @@ pyyaml
 httpx
 psutil
 fast-simplification
+shapely
+networkx
